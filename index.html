@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOGOS CORE — Rock|City Church 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060C18;
+    --bg2: #0B1426;
+    --bg3: #111827;
+    --gold: #F59E0B;
+    --gold2: #D97706;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --border: rgba(255,255,255,0.08);
+
+    --evangelism: #E8400C;
+    --worship: #EAB308;
+    --discipleship: #0EA5E9;
+    --fellowship: #22C55E;
+    --kairos: #7C3AED;
+
+    --youth: #A78BFA;
+    --clg: #38BDF8;
+    --children: #FCD34D;
+    --academy: #6EE7B7;
+    --mens: #FCA5A5;
+    --womens: #F9A8D4;
+    --media: #C4B5FD;
+    --wellness: #34D399;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 0 16px 80px; }
+
+  /* MASTHEAD */
+  .masthead {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .masthead-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .masthead h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 12vw, 72px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  .masthead h1 span { color: var(--gold); }
+  .masthead-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+  .kairos-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid var(--kairos);
+    color: #A78BFA;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* PHASE INDICATOR */
+  .phase-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .phase-step {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .phase-step.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(245,158,11,0.05);
+  }
+  .phase-step.done {
+    border-color: rgba(34,197,94,0.5);
+    color: #22C55E;
+    background: rgba(34,197,94,0.05);
+  }
+
+  /* CONTENT AREA */
+  .content-area {
+    min-height: 400px;
+  }
+
+  /* LOADING */
+  .loading-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 20px;
+  }
+  .loading-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .loading-stream {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    max-height: 200px;
+    overflow-y: auto;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* OPTION CARDS */
+  .month-section { margin-bottom: 32px; }
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .month-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    color: #fff;
+  }
+  .month-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid;
+  }
+  .type-evangelism { color: var(--evangelism); border-color: var(--evangelism); background: rgba(232,64,12,0.1); }
+  .type-worship { color: var(--worship); border-color: var(--worship); background: rgba(234,179,8,0.1); }
+  .type-discipleship { color: var(--discipleship); border-color: var(--discipleship); background: rgba(14,165,233,0.1); }
+  .type-fellowship { color: var(--fellowship); border-color: var(--fellowship); background: rgba(34,197,94,0.1); }
+  .type-kairos { color: #A78BFA; border-color: var(--kairos); background: rgba(124,58,237,0.1); }
+
+  .option-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .option-card:hover { border-color: rgba(245,158,11,0.4); background: var(--bg3); }
+  .option-card.selected {
+    border-color: var(--gold);
+    background: rgba(245,158,11,0.05);
+  }
+  .option-card.selected::before {
+    content: '✓';
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+  }
+  .option-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .option-theme {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .option-scripture {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+  }
+
+  /* CONFIRMED THEMES */
+  .confirmed-theme {
+    background: var(--bg2);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin-bottom: 8px;
+  }
+  .confirmed-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #000;
+  }
+  .btn-primary:hover { background: var(--gold2); }
+  .btn-primary:disabled {
+    background: var(--bg3);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STEP 2 OUTPUT */
+  .output-section { margin-bottom: 48px; }
+
+  .month-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .month-title-bar:hover { background: var(--bg3); }
+  .month-title-bar.open { border-bottom: none; }
+
+  .month-title-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    flex: 1;
+  }
+  .month-chevron {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+  .month-title-bar.open .month-chevron { transform: rotate(180deg); }
+
+  .month-content {
+    display: none;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 24px;
+  }
+  .month-content.open { display: block; }
+
+  .key-message-block {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .key-message-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .key-message-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .c1-block {
+    margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .c1-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .c1-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .dept-section { margin-bottom: 16px; }
+  .dept-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .dept-header:hover { background: #1a2035; }
+  .dept-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dept-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    flex: 1;
+    text-transform: uppercase;
+  }
+  .dept-chevron {
+    font-size: 14px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .dept-header.open .dept-chevron { transform: rotate(180deg); }
+
+  .dept-body {
+    display: none;
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+  .dept-body.open { display: block; }
+
+  .dept-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .dept-tab {
+    flex: 1;
+    padding: 10px 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .dept-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .dept-tab-content {
+    display: none;
+    padding: 16px;
+    background: var(--bg);
+  }
+  .dept-tab-content.active { display: block; }
+
+  .dept-tab-content p, .dept-tab-content li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .dept-tab-content ul, .dept-tab-content ol {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+  .dept-tab-content li { margin-bottom: 8px; }
+  .dept-tab-content strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .caution-block {
+    background: rgba(239,68,68,0.08);
+    border-left: 3px solid #EF4444;
+    padding: 12px 16px;
+    margin-top: 8px;
+  }
+  .caution-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #EF4444;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* SERMON BREAKDOWNS */
+  .sermon-section { margin-bottom: 28px; }
+  .sermon-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sermon-week {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .sermon-week-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sermon-week-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .sermon-week-scripture {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .sermon-detail-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 10px 0 4px;
+  }
+  .sermon-detail-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* KAIROS BADGE */
+  .kairos-month-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid var(--kairos);
+    color: #A78BFA;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .kairos-pulse {
+    width: 6px;
+    height: 6px;
+    background: var(--kairos);
+    border-radius: 50%;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 16px;
+    margin-top: 40px;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+  .footer-text span { color: var(--gold); }
+
+  .error-block {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.4);
+    padding: 20px;
+    color: #FCA5A5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .prose p { margin-bottom: 12px; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* Markdown-like rendering */
+  .rendered h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin: 20px 0 8px;
+  }
+  .rendered h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+  }
+  .rendered p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .rendered ul, .rendered ol {
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+  .rendered li {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .rendered strong { color: #fff; font-weight: 600; }
+  .rendered em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .step-intro {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .step-intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .step-intro-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Stream text */
+  #stream-display {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .selection-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .selection-count span { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="masthead">
+    <div class="masthead-label">Rock|City Church — Logos Core System</div>
+    <h1>LOGOS<br><span>CORE</span></h1>
+    <div class="masthead-sub">2026 · Cycle 2 · May — September</div>
+    <div class="kairos-tag">⬡ Kairos Year 13 — Church For The City</div>
+  </div>
+
+  <div class="phase-bar" id="phaseBar">
+    <div class="phase-step active" id="phase1">Step 1<br>Themes</div>
+    <div class="phase-step" id="phase2">Step 2<br>Cascade</div>
+    <div class="phase-step" id="phase3">Step 3<br>Output</div>
+  </div>
+
+  <div class="content-area" id="contentArea">
+    <div class="loading-wrap">
+      <div class="loading-icon"></div>
+      <div class="loading-text">Generating theme options…<br>Consulting the Logos Core framework</div>
+      <div id="stream-display"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-text">
+      <span>LOGOS CORE</span> — THEOLOGICAL CONTENT FRAMEWORK<br>
+      Rock|City Church · Kairos Year 13 · Church For The City<br>
+      Cascade: C1 Senior Leadership → C2 HOD → C3 Departmental
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const STATE = {
+  phase: 1,
+  options: null,         // Raw AI-generated options
+  selections: {},        // { MAY: 0|1, JUNE: 0|1, ... }
+  sermonBreakdowns: null,
+  cascadeData: null,
+  step2Text: ''
+};
+
+const MONTHS = [
+  { key: 'MAY',    label: 'May',    type: 'Evangelism',  typeClass: 'evangelism',  color: '#E8400C', isKairos: false },
+  { key: 'JUNE',   label: 'June',   type: 'Worship',     typeClass: 'worship',     color: '#EAB308', isKairos: false },
+  { key: 'JULY',   label: 'July',   type: 'Discipleship',typeClass: 'discipleship',color: '#0EA5E9', isKairos: false },
+  { key: 'AUGUST', label: 'August', type: 'Fellowship',  typeClass: 'fellowship',  color: '#22C55E', isKairos: false },
+  { key: 'SEPTEMBER', label: 'September', type: 'New Kairos', typeClass: 'kairos', color: '#7C3AED', isKairos: true }
+];
+
+const DEPTS = [
+  { key: 'youth',    label: 'Youth & Young Adults', color: '#A78BFA' },
+  { key: 'clg',      label: 'CLG (City Life Groups)', color: '#38BDF8' },
+  { key: 'children', label: "Children's Church", color: '#FCD34D' },
+  { key: 'academy',  label: 'Academy', color: '#6EE7B7' },
+  { key: 'mens',     label: "Men's Ministry", color: '#FCA5A5' },
+  { key: 'womens',   label: "Women's Ministry", color: '#F9A8D4' },
+  { key: 'media',    label: 'Media Ministry', color: '#C4B5FD' },
+  { key: 'wellness', label: 'Wellness In Motion', color: '#34D399' }
+];
+
+// ============================================================
+// API CALL
+// ============================================================
+
+async function callClaude(messages, systemPrompt) {
+  const response = await fetch("/api/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      prompt: systemPrompt
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to generate content");
+  }
+
+  const data = await response.json();
+  return data.output;
+}
+
+// ============================================================
+// STEP 1 — GENERATE THEME OPTIONS
+// ============================================================
+async function generateThemeOptions() {
+  showLoading('Generating theme options for all 5 months…');
+
+  const systemPrompt = `You are a theological content strategist for Rock|City Church.
+Kairos Year 13: "Church For The City" (current, running September 2025 – August 2026).
+The new Kairos year begins September 2026.
+
+Generate theme options for a 5-month sermon arc (May–September 2026) following these assignments:
+- MAY: Evangelism Series
+- JUNE: Worship Campaign
+- JULY: Discipleship Series
+- AUGUST: Fellowship Campaign
+- SEPTEMBER: New Kairos Year theme (year 14)
+
+PREVIOUSLY USED THEMES (do not reuse or closely echo): The Fruitful City, Woven, Follow Me, The Everyday Evangelist, The Wilderness School, Shalom, Rock is One, Accelerate, Arise, Believe, Divine Alignment, Divine Order, Divine Harvest, Renewed Beginnings, Community, Upon this Rock, Faith Made Manifest, Ekklesia, Church For The City.
+
+For each month provide exactly 2 options. Each option:
+- Theme name (can be a phrase, not just one word — e.g. "The Fruitful City", "Woven", "Follow Me")
+- Subtitle (one line narrative arc)
+- Anchor scripture (book chapter:verse + brief quote)
+- Rationale (2-3 sentences why it fits)
+
+Then for each option provide 4 weekly sermon titles with:
+- Sermon title
+- Anchor scripture
+- Spiritual spine (1 sentence)
+- Narrative arc (1 sentence, real physical context)
+- Spiritual revealings (1-2 sentences)
+- Modern day tensions (1 sentence)
+- Christ's resolution (1 sentence)
+- Human expressions (1 sentence)
+
+For SEPTEMBER: propose 2 options for a NEW Kairos Year theme (year 14). Make it feel like a sacred new beginning — a fresh word for the church's next chapter after "Church For The City". It must be directional, prophetic, and anchor the whole next year.
+
+Return ONLY valid JSON in this exact structure, no markdown:
+{
+  "months": {
+    "MAY": {
+      "options": [
+        {
+          "theme": "...",
+          "subtitle": "...",
+          "scripture": "...",
+          "rationale": "...",
+          "sermons": [
+            {
+              "week": 1,
+              "title": "...",
+              "scripture": "...",
+              "spiritual_spine": "...",
+              "narrative_arc": "...",
+              "spiritual_revealings": "...",
+              "modern_tensions": "...",
+              "christs_resolution": "...",
+              "human_expressions": "..."
+            }
+          ]
+        }
+      ]
+    },
+    "JUNE": { "options": [...] },
+    "JULY": { "options": [...] },
+    "AUGUST": { "options": [...] },
+    "SEPTEMBER": { "options": [...] }
+  }
+}`;
+
+  try {
+    const raw = await callClaude([{ role: 'user', content: 'Generate the theme options now.' }], systemPrompt);
+    let clean = raw.trim();
+    // Strip any markdown fences
+    clean = clean.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    STATE.options = JSON.parse(clean);
+    renderStep1();
+  } catch (e) {
+    showError('Failed to generate theme options: ' + e.message);
+  }
+}
+
+// ============================================================
+// RENDER STEP 1
+// ============================================================
+function renderStep1() {
+  setPhase(1);
+  const ca = document.getElementById('contentArea');
+
+  let html = `
+    <div class="step-intro">
+      <div class="step-intro-title">Step 1 — Select Your Themes</div>
+      <div class="step-intro-text">Two options have been generated for each month. Select one per month, then confirm to proceed to the full cascade brief.</div>
+    </div>
+    <div class="selection-count" id="selCount">Selected: <span>0</span> of 5</div>
+  `;
+
+  MONTHS.forEach(m => {
+    const opts = STATE.options.months[m.key]?.options || [];
+    html += `
+      <div class="month-section">
+        <div class="month-header">
+          <div class="month-badge">${m.label.toUpperCase()}</div>
+          <div class="month-type type-${m.typeClass}">${m.type}</div>
+        </div>
+    `;
+    opts.forEach((opt, i) => {
+      html += `
+        <div class="option-card" id="opt_${m.key}_${i}" onclick="selectOption('${m.key}', ${i})">
+          <div class="option-label">Option ${i + 1}</div>
+          <div class="option-theme">${esc(opt.theme)}</div>
+          <div class="option-scripture">${esc(opt.scripture)}</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6;">${esc(opt.subtitle)}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="action-row">
+      <button class="btn btn-primary" id="confirmBtn" onclick="confirmSelections()" disabled>
+        Confirm Selections &amp; Generate Cascade
+      </button>
+    </div>
+  `;
+
+  ca.innerHTML = html;
+}
+
+function selectOption(monthKey, idx) {
+  STATE.selections[monthKey] = idx;
+  // Update UI
+  MONTHS.forEach(m => {
+    if (m.key === monthKey) {
+      [0, 1].forEach(i => {
+        const el = document.getElementById(`opt_${m.key}_${i}`);
+        if (el) el.classList.toggle('selected', i === idx);
+      });
+    }
+  });
+  // Update count
+  const count = Object.keys(STATE.selections).length;
+  const sc = document.getElementById('selCount');
+  if (sc) sc.querySelector('span').textContent = count;
+  // Enable confirm
+  const btn = document.getElementById('confirmBtn');
+  if (btn) btn.disabled = count < 5;
+}
+
+// ============================================================
+// CONFIRM → STEP 2
+// ============================================================
+async function confirmSelections() {
+  setPhase(2);
+  showLoading('Generating full sermon breakdowns and cascade briefs for all 5 months. This may take a minute…');
+
+  // Build confirmed themes list
+  const confirmed = {};
+  MONTHS.forEach(m => {
+    const idx = STATE.selections[m.key] ?? 0;
+    confirmed[m.key] = STATE.options.months[m.key].options[idx];
+  });
+  STATE.confirmed = confirmed;
+
+  const themeSummary = MONTHS.map(m => {
+    const c = confirmed[m.key];
+    return `${m.key} (${m.type}): "${c.theme}" — ${c.subtitle} — ${c.scripture}`;
+  }).join('\n');
+
+  const systemPrompt = `You are a theological content strategist for Rock|City Church.
+Kairos Year 13: "Church For The City".
+New Kairos Year 14 begins September 2026.
+
+The confirmed 5-month arc (May–September 2026) is:
+${themeSummary}
+
+For each of the 5 months, produce a complete cascade brief. Return ONLY valid JSON, no markdown fences:
+{
+  "months": {
+    "MAY": {
+      "key_message": "...",
+      "c1_note": "...",
+      "departments": {
+        "youth": { "brief": "...", "activities": ["...","...","...","..."], "questions": ["...","...","...","..."], "caution": "..." },
+        "clg": { ... },
+        "children": { ... },
+        "academy": { ... },
+        "mens": { ... },
+        "womens": { ... },
+        "media": { ... },
+        "wellness": { ... }
+      }
+    },
+    "JUNE": { ... },
+    "JULY": { ... },
+    "AUGUST": { ... },
+    "SEPTEMBER": { ... }
+  }
+}
+
+REQUIREMENTS:
+- key_message: plain language, accessible to a 12-year-old, theologically sound (1 sentence)
+- c1_note: senior leadership paragraph (4-5 sentences) anchoring theme to scripture and congregation season
+- Each department brief: 5-6 sentences specific to that ministry context
+- activities: 4 concrete ready-to-run activity/discussion ideas tied to the sermon content
+- questions: 4 weekly discussion anchor questions specific to that department
+- caution: what to be mindful of — misapplication or shallow version in their context (2-3 sentences)
+- For SEPTEMBER departments: all briefs must carry explicit Kairos weight, name the sacred season, do not treat as standard month
+- All content must be detailed, specific, and ministry-ready`;
+
+  try {
+    const raw = await callClaude([{ role: 'user', content: 'Generate the full cascade briefs now.' }], systemPrompt);
+    let clean = raw.trim().replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    STATE.cascadeData = JSON.parse(clean);
+    renderStep2();
+  } catch (e) {
+    showError('Failed to generate cascade briefs: ' + e.message + '\n\nTip: The response may have been truncated. Please reload and try again.');
+  }
+}
+
+// ============================================================
+// RENDER STEP 2
+// ============================================================
+function renderStep2() {
+  setPhase(2);
+  const ca = document.getElementById('contentArea');
+
+  let html = `
+    <div class="step-intro">
+      <div class="step-intro-title">Step 2 — Cascade Briefs</div>
+      <div class="step-intro-text">Full ministry cascade for all 5 months. Tap each month to expand. Tap each ministry for Brief, Ideas, Discussion, and Caution tabs.</div>
+    </div>
+  `;
+
+  MONTHS.forEach((m, mi) => {
+    const cd = STATE.cascadeData?.months?.[m.key];
+    const conf = STATE.confirmed?.[m.key];
+    if (!cd || !conf) return;
+
+    html += `
+      <div class="output-section">
+        <div class="month-title-bar" id="mtb_${m.key}" onclick="toggleMonth('${m.key}')" style="border-left: 4px solid ${m.color}">
+          <div>
+            <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">${m.label} · ${m.type}</div>
+            <div class="month-title-name" style="color:${m.color}">${esc(conf.theme)}</div>
+            <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:12px;color:var(--gold)">${esc(conf.scripture)}</div>
+          </div>
+          <span class="month-chevron">▾</span>
+        </div>
+        <div class="month-content" id="mc_${m.key}">
+    `;
+
+    if (m.isKairos) {
+      html += `<div class="kairos-month-badge"><span class="kairos-pulse"></span>New Kairos Year — Sacred Season Opening</div>`;
+    }
+
+    html += `
+          <div class="key-message-block">
+            <div class="key-message-label">Key Message — All Departments</div>
+            <div class="key-message-text">${esc(cd.key_message)}</div>
+          </div>
+          <div class="c1-block">
+            <div class="c1-label">Core 1 — Senior Leadership Note</div>
+            <div class="c1-text prose">${esc(cd.c1_note)}</div>
+          </div>
+    `;
+
+    // Sermon breakdowns
+    const sermons = STATE.confirmed[m.key]?.sermons || [];
+    if (sermons.length > 0) {
+      html += `
+        <div class="sermon-section">
+          <div class="sermon-section-title">4-Week Sermon Breakdown</div>
+      `;
+      sermons.forEach((s, si) => {
+        html += `
+          <div class="sermon-week">
+            <div class="sermon-week-label">Week ${si + 1}</div>
+            <div class="sermon-week-title">${esc(s.title)}</div>
+            <div class="sermon-week-scripture">${esc(s.scripture)}</div>
+            <div class="sermon-detail-label">Spiritual Spine</div>
+            <div class="sermon-detail-text">${esc(s.spiritual_spine)}</div>
+            <div class="sermon-detail-label">Narrative Arc</div>
+            <div class="sermon-detail-text">${esc(s.narrative_arc)}</div>
+            <div class="sermon-detail-label">Spiritual Revealings</div>
+            <div class="sermon-detail-text">${esc(s.spiritual_revealings)}</div>
+            <div class="sermon-detail-label">Modern Day Tensions</div>
+            <div class="sermon-detail-text">${esc(s.modern_tensions)}</div>
+            <div class="sermon-detail-label">Christ's Resolution</div>
+            <div class="sermon-detail-text">${esc(s.christs_resolution)}</div>
+            <div class="sermon-detail-label">Human Expressions</div>
+            <div class="sermon-detail-text">${esc(s.human_expressions)}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    // Departments
+    html += `<div style="margin-top:8px;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Core 2 — Ministry Cascade Briefs</div>`;
+
+    DEPTS.forEach(d => {
+      const dd = cd.departments?.[d.key];
+      if (!dd) return;
+      html += `
+        <div class="dept-section">
+          <div class="dept-header" id="dh_${m.key}_${d.key}" onclick="toggleDept('${m.key}','${d.key}')">
+            <div class="dept-dot" style="background:${d.color}"></div>
+            <div class="dept-name" style="color:${d.color}">${d.label}</div>
+            <span class="dept-chevron">▾</span>
+          </div>
+          <div class="dept-body" id="db_${m.key}_${d.key}">
+            <div class="dept-tabs">
+              <button class="dept-tab active" onclick="switchTab(event,'${m.key}_${d.key}','brief')">Brief</button>
+              <button class="dept-tab" onclick="switchTab(event,'${m.key}_${d.key}','ideas')">Ideas</button>
+              <button class="dept-tab" onclick="switchTab(event,'${m.key}_${d.key}','discuss')">Discussion</button>
+              <button class="dept-tab" onclick="switchTab(event,'${m.key}_${d.key}','caution')">Caution</button>
+            </div>
+            <div class="dept-tab-content active" id="tc_${m.key}_${d.key}_brief">
+              <p>${esc(dd.brief || '')}</p>
+            </div>
+            <div class="dept-tab-content" id="tc_${m.key}_${d.key}_ideas">
+              <ol>${(dd.activities || []).map(a => `<li>${esc(a)}</li>`).join('')}</ol>
+            </div>
+            <div class="dept-tab-content" id="tc_${m.key}_${d.key}_discuss">
+              <ol>${(dd.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+            </div>
+            <div class="dept-tab-content" id="tc_${m.key}_${d.key}_caution">
+              <div class="caution-block">
+                <div class="caution-label">⚠ Key Caution</div>
+                <p>${esc(dd.caution || '')}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div></div>`;
+  });
+
+  html += `
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="downloadHTML()">↓ Download Full HTML</button>
+      <button class="btn btn-ghost" onclick="resetAll()">↺ Start Over</button>
+    </div>
+  `;
+
+  ca.innerHTML = html;
+  setPhase(3);
+
+  // Auto-open first month
+  setTimeout(() => toggleMonth('MAY'), 100);
+}
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+function toggleMonth(key) {
+  const bar = document.getElementById(`mtb_${key}`);
+  const content = document.getElementById(`mc_${key}`);
+  if (!bar || !content) return;
+  const isOpen = content.classList.contains('open');
+  bar.classList.toggle('open', !isOpen);
+  content.classList.toggle('open', !isOpen);
+}
+
+function toggleDept(monthKey, deptKey) {
+  const header = document.getElementById(`dh_${monthKey}_${deptKey}`);
+  const body = document.getElementById(`db_${monthKey}_${deptKey}`);
+  if (!header || !body) return;
+  const isOpen = body.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+function switchTab(event, id, tab) {
+  event.stopPropagation();
+  const tabsParent = event.target.closest('.dept-tabs');
+  if (!tabsParent) return;
+  tabsParent.querySelectorAll('.dept-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const body = document.getElementById(`db_${id.replace('_', '_')}`);
+  // find all tab contents
+  const allTabs = document.querySelectorAll(`[id^="tc_${id}_"]`);
+  allTabs.forEach(t => t.classList.remove('active'));
+  const target = document.getElementById(`tc_${id}_${tab}`);
+  if (target) target.classList.add('active');
+}
+
+function setPhase(n) {
+  STATE.phase = n;
+  [1, 2, 3].forEach(i => {
+    const el = document.getElementById(`phase${i}`);
+    if (!el) return;
+    el.classList.remove('active', 'done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+  });
+}
+
+function showLoading(msg) {
+  const ca = document.getElementById('contentArea');
+  ca.innerHTML = `
+    <div class="loading-wrap">
+      <div class="loading-icon"></div>
+      <div class="loading-text">${msg}</div>
+    </div>
+  `;
+}
+
+function showError(msg) {
+  const ca = document.getElementById('contentArea');
+  ca.innerHTML = `
+    <div class="error-block">
+      <strong>Error</strong><br><br>${msg.replace(/\n/g, '<br>')}
+    </div>
+    <div class="action-row" style="margin-top:16px">
+      <button class="btn btn-ghost" onclick="resetAll()">↺ Start Over</button>
+    </div>
+  `;
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function resetAll() {
+  STATE.phase = 1;
+  STATE.options = null;
+  STATE.selections = {};
+  STATE.confirmed = null;
+  STATE.cascadeData = null;
+  setPhase(1);
+  generateThemeOptions();
+}
+
+function downloadHTML() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'logos-core-2026-cycle2.html';
+  a.click();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+generateThemeOptions();
+</script>
+
+</body>
+</html>
